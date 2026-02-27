@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html class="scroll-smooth" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>ElHofra Cafe | Premium Coffee &amp; Gaming Lounge</title>
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link rel="icon" type="image/x-icon" href="Static/images/logo_ico.ico">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&amp;family=Inter:wght@300;400;500;600;700&amp;family=Noto+Sans+Arabic:wght@400;700&amp;display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#C5A059", // Gold accent
+                        "background-light": "#FDFBF7",
+                        "background-dark": "#0F0C0A",
+                        "accent-dark": "#1A1613",
+                    },
+                    fontFamily: {
+                        display: ["Cinzel", "serif"],
+                        sans: ["Inter", "sans-serif"],
+                        arabic: ["Noto Sans Arabic", "sans-serif"],
+                    },
+                    borderRadius: {
+                        DEFAULT: "0.5rem",
+                    },
+                },
+            },
+        };
+    </script>
+    <style>
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .hero-gradient {
+            background: linear-gradient(to bottom, rgba(15, 12, 10, 0.4), rgba(15, 12, 10, 1));
+        }
+
+        .card-hover:hover .card-overlay {
+            opacity: 1;
+        }
+    </style>
+</head>
+
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 font-sans">
+    <header class="fixed top-0 w-full z-50 transition-all duration-300 glass-panel border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <div class="flex items-center space-x-2">
+                <img alt="ElHofra Logo" class="h-12 w-12 rounded-full border border-primary/30"
+                    src="Static/images/logo.png" />
+                <div class="flex flex-col">
+                    <span class="font-display font-bold text-xl tracking-widest text-primary">ELHOFRA</span>
+                    <span class="font-arabic text-xs tracking-tighter opacity-70">الحفرة كافيه</span>
+                </div>
+            </div>
+            <nav class="hidden md:flex space-x-8 text-sm font-medium uppercase tracking-widest">
+                <a class="hover:text-primary transition-colors text-white" href="#experience">Experience</a>
+                <a class="hover:text-primary transition-colors text-white" href="#menu">Menu</a>
+                <a class="hover:text-primary transition-colors text-white" href="#gaming">Gaming</a>
+                <a class="hover:text-primary transition-colors text-white" href="#reserve">Locations</a>
+            </nav>
+            <div>
+                <a class="bg-primary hover:bg-opacity-90 text-background-dark px-6 py-2.5 rounded text-sm font-bold uppercase tracking-wider transition-all"
+                    href="#reserve">
+                    Book Now
+                </a>
+            </div>
+        </div>
+    </header>
+    <section class="relative h-screen flex items-center justify-center overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <img alt="Dark moody gaming setup" class="w-full h-full object-cover"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuCj7pTAHvady4eIlcNtfIZKM08wFQ_is42mxmdL9qudct1s9_CmPdmFeozvRNd1qmGZv0F-j_93bjhjxDWQCMuzZ-F7pICK4Dr-UZiXfBKzCD3E1GXl4uwy9_W7xdfjiCd4ZT9s1l1vzRGyYvkUKD3YICpfIJ1KVr4ry94Y_zn6XzyNCVvkkoQhkX6yGhcdyjWOAsIA69MIq3OTvxq7EYrRFyWDnT7gQrgYxYpH401QZ_XOjE0F0I5oRTNUrIU4LftXIZBSHVN5bSyQ" />
+            <div class="absolute inset-0 hero-gradient"></div>
+        </div>
+        <div class="relative z-10 text-center max-w-4xl px-4">
+            <h2 class="font-arabic text-primary text-3xl mb-4">أهلاً بكم في الحفرة</h2>
+            <h1 class="font-display text-5xl md:text-7xl font-bold mb-6 tracking-tight leading-tight text-white">
+                WHERE <span class="italic text-primary">LUXURY</span> <br />MEETS THE ARENA
+            </h1>
+            <p class="text-lg md:text-xl text-slate-300 mb-10 max-w-2xl mx-auto font-light leading-relaxed">
+                Experience the ultimate synergy of artisanal specialty coffee and cutting-edge PS5 gaming in an
+                atmosphere of dark, sophisticated comfort.
+            </p>
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <button
+                    class="w-full sm:w-auto px-8 py-4 bg-primary text-background-dark font-bold rounded uppercase tracking-widest hover:scale-105 transition-transform">
+                    Explore Experience
+                </button>
+                <button
+                    class="w-full sm:w-auto px-8 py-4 border border-white/20 hover:bg-white/10 transition-colors rounded uppercase tracking-widest font-bold backdrop-blur-sm text-slate-300 hover:text-white">
+                    View Menu
+                </button>
+            </div>
+        </div>
+        <div class="absolute bottom-10 left-1/2 -translate-x-1/2 animate-bounce opacity-50">
+            <span class="material-icons-outlined text-3xl">expand_more</span>
+        </div>
+    </section>
+    <section class="py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto" id="experience">
+        <div class="mb-16 text-center">
+            <h3 class="font-display text-primary uppercase tracking-[0.3em] text-sm mb-4">Discover</h3>
+            <h2 class="text-4xl md:text-5xl font-display">The ElHofra Experience</h2>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div class="group relative overflow-hidden rounded-xl h-[500px] card-hover cursor-pointer">
+                <img alt="Artisan Coffee"
+                    class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuBfO5WTp94bB1N_4o8IZgdQNgIqBN6kXR0PFlye_qOPNQWk5fnFbwaIurcbxsMpsxeO0IN4cwfF8a0t2gc43GBv2gwOvg9zJp-q5VbptID5VtKupAm0gvyAXosaggS53haqRAMDtku_7kwEMW5ySCwjr19V479ENhSeNkvmLDGFgLRmj34QP9pATzz_OOfVU5uvVO2AM35dYr2FunLklk0yg5gtHep4Fvf2MOpflYRJ5cWKzMkU1dbLUE7pxFFM64Ij1mW1lhRnH7Tc" />
+                <div class="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent"></div>
+                <div class="absolute bottom-0 left-0 p-8 w-full transition-all duration-300">
+                    <span class="material-icons-outlined text-primary mb-4 text-3xl">coffee</span>
+                    <h4 class="text-2xl font-display mb-2">Artisanal Brews</h4>
+                    <p class="text-sm text-slate-300 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                        Specially sourced beans roasted to perfection by our master baristas.</p>
+                </div>
+            </div>
+            <div class="group relative overflow-hidden rounded-xl h-[500px] card-hover cursor-pointer">
+                <img alt="PS5 Gaming"
+                    class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuC9ipMuFn1dzN1lZD6EqlRHm_4Bn_gz47cndqw_VapohrOxOUMP2T1Kd9l5CZeaVU2cUcnKIqPmA0kl-LiVSqerTPSpvs-ImijYV3NWjTHvoaJbRy6YdEhDXPhwR6_BD6ZyqWVqlmGPgTDUPYmnC-wQ4zjEBx-51V0MWuRJa7HANG7h2-pXk68CR_Bxw97AazBo9BB6-rM3wuEsBaZPNQ5lRZupPrYEEEHUhFyJ4XtmKOXhvEbAtXRKZqwEigy9yIE8t2UiIIyjuE3I" />
+                <div class="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent"></div>
+                <div class="absolute bottom-0 left-0 p-8 w-full transition-all duration-300">
+                    <span class="material-icons-outlined text-primary mb-4 text-3xl">sports_esports</span>
+                    <h4 class="text-2xl font-display mb-2">PS5 Arenas</h4>
+                    <p class="text-sm text-slate-300 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                        Ultra-low latency gaming on 4K OLED screens with premium seating.</p>
+                </div>
+            </div>
+            <div class="group relative overflow-hidden rounded-xl h-[500px] card-hover cursor-pointer">
+                <img alt="Modern Interior"
+                    class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuBsPalDjrzPEoxlERbs0GgPYZCDve8fqZr4c_mGH6vCVrfHXAdVzFutMpPGs9d9MVW2vGNAyjuI325Ygix6zDeernQ_ZlSkfNasByrV-tr9ha8kilyCMaLcsZR8KpRdy2DzXaerfjnWIWf_V6CYk30ZPzRXdBve59FJ-2X_mZ1u_58D3EOCCwuXMCw3HL3EOPRsYjo-4zokn5zpIhtglhqZpwFm1PdSilKtdsYFMlWeZgEk6YGHrLNdwz176qe74mtPCe4IJMQAp0pQ" />
+                <div class="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent"></div>
+                <div class="absolute bottom-0 left-0 p-8 w-full transition-all duration-300">
+                    <span class="material-icons-outlined text-primary mb-4 text-3xl">groups</span>
+                    <h4 class="text-2xl font-display mb-2">Family Lounges</h4>
+                    <p class="text-sm text-slate-300 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                        Sophisticated spaces designed for groups and family gatherings.</p>
+                </div>
+            </div>
+            <div class="group relative overflow-hidden rounded-xl h-[500px] card-hover cursor-pointer">
+                <img alt="Private Nook"
+                    class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuCMNKL-aj3RDAE0z97xL0YdWamL82v7s1deKQI7VzRSeiYLwJmArLVccx0P_jl-f83l2tmjPq4S_rQwuEntUuTiyqO980YJ9KatuzTHgNPlkl64jjoIVhtUhCtgvt3JvUiTN4IOMk3vKVT4kgUFvt0NBaw6Lee_0TxeojtYnuvGqXbfp7qvGtjpSwqCTwvNScM7A0olJtQF33osTOzAZrfx8gL9nzpgc-nwvu16bZm-6iy2Pvpd86B1oEmgFAmHxzTOPfhb43scOL2M" />
+                <div class="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent"></div>
+                <div class="absolute bottom-0 left-0 p-8 w-full transition-all duration-300">
+                    <span class="material-icons-outlined text-primary mb-4 text-3xl">auto_awesome</span>
+                    <h4 class="text-2xl font-display mb-2">Private Nooks</h4>
+                    <p class="text-sm text-slate-300 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                        Quiet, secluded corners for focused work or intimate conversations.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="relative py-32 overflow-hidden" id="reserve">
+        <div class="absolute inset-0 z-0">
+            <img alt="Moody interior" class="w-full h-full object-cover grayscale opacity-30"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuBZXg_kC7ps3cjrEoVb-ypM-wMLXXDjKgQob-IqwYcWKciLv2UId-1F-vXc3lHE1k-QpkPNMZ_0oOVQ_4f_RD4A-k2JMdzPiQLbCSs9_unVo88DPnN01eDdIxz02Oi0foc0JrEdioKPXGEjpeIk4foDuNJ7Uyh1LfRsaHpFt1xAY7qjdHJkqO694E2ciYKKzgN9Y_lwYJtXmwLDJZ0NrhG_w0uhesjgKPKkFSXugelg9JjDb1ofQin7ZUk3qtPeiWfpoZv04M7TCazn" />
+        </div>
+        <div class="max-w-4xl mx-auto px-4 relative z-10">
+            <div
+                class="glass-panel dark:bg-background-dark/80 rounded-2xl p-8 md:p-12 shadow-2xl border border-white/5">
+                <div class="text-center mb-10">
+                    <h2 class="text-3xl font-display mb-4">RESERVE YOUR SPACE</h2>
+                    <p class="text-slate-400">Secure your station or table for an evening of luxury.</p>
+                </div>
+                <form class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="space-y-2">
+                        <label class="text-xs uppercase tracking-widest text-primary font-bold">Service Type</label>
+                        <select
+                            class="w-full bg-white/5 border-white/10 rounded-lg p-4 text-slate-300 focus:ring-primary focus:border-primary">
+                            <option>PS5 Premium Station</option>
+                            <option>Lounge Table (2-4 People)</option>
+                            <option>Private Nook</option>
+                            <option>Group Area (6+ People)</option>
+                        </select>
+                    </div>
+                    <div class="space-y-2">
+                        <label class="text-xs uppercase tracking-widest text-primary font-bold">Date</label>
+                        <input
+                            class="w-full bg-white/5 border-white/10 rounded-lg p-4 text-slate-300 focus:ring-primary focus:border-primary"
+                            type="date" />
+                    </div>
+                    <div class="space-y-2">
+                        <label class="text-xs uppercase tracking-widest text-primary font-bold">Time</label>
+                        <input
+                            class="w-full bg-white/5 border-white/10 rounded-lg p-4 text-slate-300 focus:ring-primary focus:border-primary"
+                            type="time" />
+                    </div>
+                    <div class="space-y-2">
+                        <label class="text-xs uppercase tracking-widest text-primary font-bold">Guests</label>
+                        <input
+                            class="w-full bg-white/5 border-white/10 rounded-lg p-4 text-slate-300 focus:ring-primary focus:border-primary"
+                            placeholder="Number of guests" type="number" />
+                    </div>
+                    <div class="md:col-span-2 mt-4">
+                        <button
+                            class="w-full bg-primary hover:bg-opacity-80 text-background-dark font-bold py-5 rounded-lg text-lg uppercase tracking-widest shadow-xl transition-all"
+                            type="submit">
+                            Confirm Reservation
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+    <footer class="bg-accent-dark py-20 px-4">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-12">
+            <div class="col-span-1 md:col-span-1">
+                <div class="flex items-center space-x-2 mb-6">
+                    <img alt="ElHofra Logo" class="h-10 w-10 rounded-full grayscale opacity-70"
+                        src="Static/images/logo.png" />
+                    <span class="font-display font-bold text-lg tracking-widest text-primary">ELHOFRA</span>
+                </div>
+                <p class="text-slate-500 text-sm leading-relaxed mb-6">
+                    Redefining the lounge experience. Where professional gaming meets the warmth of elite specialty
+                    coffee.
+                </p>
+                <div class="flex space-x-4">
+                    <a class="w-10 h-10 rounded-full glass-panel flex items-center justify-center hover:bg-primary hover:text-background-dark transition-all"
+                        href="#">
+                        <span class="material-icons-outlined text-sm">facebook</span>
+                    </a>
+                    <a class="w-10 h-10 rounded-full glass-panel flex items-center justify-center hover:bg-primary hover:text-background-dark transition-all"
+                        href="#">
+                        <span class="material-icons-outlined text-sm">photo_camera</span>
+                    </a>
+                    <a class="w-10 h-10 rounded-full glass-panel flex items-center justify-center hover:bg-primary hover:text-background-dark transition-all"
+                        href="#">
+                        <span class="material-icons-outlined text-sm">alternate_email</span>
+                    </a>
+                </div>
+            </div>
+            <div>
+                <h5 class="font-display text-sm uppercase tracking-widest mb-6 text-white">Quick Links</h5>
+                <ul class="space-y-4 text-slate-500 text-sm">
+                    <li><a class="hover:text-primary transition-colors text-white" href="#">Our Coffee Journey</a></li>
+                    <li><a class="hover:text-primary transition-colors text-white" href="#">Gaming Tournament Info</a>
+                    </li>
+                    <li><a class="hover:text-primary transition-colors text-white" href="#">Private Events</a></li>
+                    <li><a class="hover:text-primary transition-colors text-white" href="#">Membership</a></li>
+                </ul>
+            </div>
+            <div>
+                <h5 class="font-display text-sm uppercase tracking-widest mb-6 text-white">Operating Hours</h5>
+                <ul class="space-y-4 text-slate-500 text-sm">
+                    <li class="flex justify-between"><span>Monday - Thursday</span> <span class="text-slate-300">10:00 -
+                            02:00</span></li>
+                    <li class="flex justify-between font-bold text-primary"><span>Friday - Sunday</span> <span
+                            class="">12:00 - 04:00</span></li>
+                </ul>
+            </div>
+            <div>
+                <h5 class="font-display text-sm uppercase tracking-widest mb-6 text-white">Newsletter</h5>
+                <p class="text-slate-500 text-sm mb-4">Join our elite community for exclusive offers and updates.</p>
+                <div class="flex gap-2">
+                    <input
+                        class="bg-white/5 border-white/10 rounded px-4 py-2 w-full focus:ring-primary focus:border-primary text-sm"
+                        placeholder="Email Address" type="email" />
+                    <button
+                        class="bg-primary px-4 py-2 rounded text-background-dark font-bold text-xs uppercase transition-all hover:scale-105">Join</button>
+                </div>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto mt-20 pt-8 border-t border-white/5 text-center text-slate-600 text-xs">
+            © 2026 ELHOFRA CAFE &amp; LOUNGE. ALL RIGHTS RESERVED. DESIGNED FOR THE ELITE.
+        </div>
+    </footer>
+    <script>
+        window.addEventListener('scroll', function () {
+            const header = document.querySelector('header');
+            if (window.scrollY > 50) {
+                header.classList.add('bg-background-dark/95', 'py-2');
+                header.classList.remove('py-4', 'bg-transparent');
+            } else {
+                header.classList.remove('bg-background-dark/95', 'py-2');
+                header.classList.add('py-4');
+            }
+        });
+    </script>
+
+</body>
+
+</html>
