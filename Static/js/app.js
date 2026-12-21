@@ -14,12 +14,12 @@
  */
 
 const ELHOFRA_CONFIG = {
-  whatsappNumber: "201024217823", // +20 10 24217823
+  whatsappNumber: "201014005711", // 01014005711
   social: {
     facebook: "https://www.facebook.com/share/1dTAvgtu6z/",
     instagram: "https://www.instagram.com/elhofra_cafe.eg?cnvx=MTRkcmE1bGhoZGNocg==",
     tiktok: "https://www.tiktok.com/@elhofracafe0?_r=1&_t=ZS-9COhynNUW72",
-    whatsapp: "https://wa.me/201024217823"
+    whatsapp: "https://wa.me/201014005711"
   }
 };
 
