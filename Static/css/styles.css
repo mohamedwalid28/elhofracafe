@@ -423,3 +423,353 @@ body {
     transition: none !important;
   }
 }
+
+/* =========================================================
+   WhatsApp Brand Button & Floating Quick-Chat FAB
+   ========================================================= */
+.social-btn.whatsapp:hover {
+  background: #25D366;
+  color: #06210E;
+  border-color: #25D366;
+  box-shadow: 0 8px 22px rgba(37, 211, 102, 0.4);
+}
+
+.whatsapp-fab {
+  position: fixed;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  z-index: 45;
+  width: 52px;
+  height: 52px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #2EE676 0%, #25D366 60%, #1DA851 100%);
+  color: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 10px 28px rgba(37, 211, 102, 0.45);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.whatsapp-fab:hover {
+  transform: translateY(-3px) scale(1.06);
+  box-shadow: 0 14px 34px rgba(37, 211, 102, 0.6);
+}
+.whatsapp-fab::before {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 999px;
+  border: 2px solid rgba(37, 211, 102, 0.55);
+  animation: waPulse 2.4s ease-out infinite;
+  pointer-events: none;
+}
+@keyframes waPulse {
+  0% { transform: scale(0.95); opacity: 0.85; }
+  100% { transform: scale(1.38); opacity: 0; }
+}
+
+/* Shift Back-to-Top cleanly above WhatsApp FAB */
+#back-to-top {
+  bottom: 5.5rem;
+  right: 1.75rem;
+}
+
+/* RTL Positioning Adjustments */
+html[dir="rtl"] body {
+  font-family: "Cairo", "Montserrat", sans-serif;
+}
+html[dir="rtl"] .font-display {
+  font-family: "Cairo", "Cinzel", serif;
+  letter-spacing: 0;
+}
+html[dir="rtl"] .whatsapp-fab {
+  right: auto;
+  left: 1.5rem;
+}
+html[dir="rtl"] #back-to-top {
+  right: auto;
+  left: 1.75rem;
+}
+html[dir="rtl"] #floating-tray-btn {
+  left: auto;
+  right: 1.5rem;
+}
+html[dir="rtl"] #mobile-drawer,
+html[dir="rtl"] #order-drawer {
+  right: auto;
+  left: 0;
+  border-left: none;
+  border-right: 1px solid rgba(212, 175, 55, 0.22);
+  transform: translateX(-100%);
+}
+html[dir="rtl"] #mobile-drawer.open,
+html[dir="rtl"] #order-drawer.open {
+  transform: translateX(0);
+}
+html[dir="rtl"] .nav-link::after {
+  left: auto;
+  right: 0;
+}
+html[dir="rtl"] .marquee-track {
+  animation-direction: reverse;
+}
+
+/* Smooth theme transition */
+body,
+section,
+footer,
+nav,
+.glass,
+.glass-gold,
+.menu-item-card,
+.input-luxury,
+aside {
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+/* =========================================================
+   Light (White) Mode — Luxury Ivory & Antique Gold Palette
+   ========================================================= */
+html.light {
+  background-color: #FAF7F2;
+  color-scheme: light;
+}
+html.light body {
+  background-color: #FAF7F2 !important;
+  color: #1E1813 !important;
+}
+
+/* Scrollbar */
+html.light ::-webkit-scrollbar-track {
+  background: #F1ECE3;
+}
+html.light ::-webkit-scrollbar-thumb {
+  background: rgba(168, 128, 22, 0.4);
+}
+
+/* Main section backgrounds */
+html.light .bg-background-dark {
+  background-color: #FAF7F2 !important;
+}
+html.light .bg-charcoal {
+  background-color: #F3EFE7 !important;
+}
+html.light .bg-espresso {
+  background-color: #EFE8DC !important;
+}
+html.light .bg-espresso\/90 {
+  background-color: #1D1510 !important; /* keep ticker strip rich dark contrast */
+}
+
+/* Navigation & Drawers */
+html.light .glass {
+  background: rgba(255, 255, 255, 0.82);
+  border-color: rgba(168, 128, 22, 0.18);
+  color: #1E1813;
+}
+html.light .glass-strong {
+  background: rgba(255, 253, 249, 0.94);
+  border-bottom: 1px solid rgba(168, 128, 22, 0.2);
+  box-shadow: 0 8px 30px rgba(28, 22, 18, 0.06);
+}
+html.light .glass-gold {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.96) 0%, rgba(246, 239, 224, 0.95) 100%);
+  border-color: rgba(168, 128, 22, 0.28);
+  box-shadow: 0 18px 45px -18px rgba(28, 22, 18, 0.12);
+}
+html.light #main-nav:not(.glass-strong) .nav-link {
+  color: rgba(255, 255, 255, 0.92);
+}
+html.light #main-nav.glass-strong .nav-link {
+  color: #2C241D;
+}
+html.light #main-nav.glass-strong .nav-link:hover,
+html.light #main-nav.glass-strong .nav-link.active {
+  color: #9A7414;
+}
+html.light #main-nav.glass-strong .glass {
+  background: rgba(28, 22, 18, 0.05);
+  border-color: rgba(28, 22, 18, 0.12);
+  color: #1E1813;
+}
+html.light #mobile-drawer,
+html.light #order-drawer {
+  background-color: #FFFDF9 !important;
+  color: #1E1813 !important;
+}
+html.light #reservation-modal .modal-content,
+html.light #menu-lightbox .modal-content {
+  background-color: #FFFDF9 !important;
+  color: #1E1813 !important;
+}
+html.light #toast {
+  background-color: #1E1813;
+  color: #FFFFFF;
+}
+
+/* Text polarity overrides (outside image-overlay hero/cards) */
+html.light section:not(#home):not(#highlights) h2,
+html.light section:not(#home):not(#highlights) h3,
+html.light section:not(#home):not(#highlights) h4,
+html.light #menu-grid h3,
+html.light #menu-grid h4,
+html.light footer h4,
+html.light #order-drawer h3,
+html.light #order-drawer p.text-white,
+html.light #reservation-modal h3 {
+  color: #1C1612;
+}
+html.light #highlights > div > div:first-child h2,
+html.light #highlights .glass-gold h3 {
+  color: #1C1612 !important;
+}
+html.light #highlights .glass-gold p,
+html.light #menu p.text-gray-400,
+html.light #menu p.text-gray-300,
+html.light #gaming p.text-gray-300,
+html.light #gaming li.text-gray-200,
+html.light #reserve p.text-gray-400,
+html.light footer p,
+html.light footer li,
+html.light footer a:not(.social-btn) {
+  color: #4A3F35 !important;
+}
+html.light footer a:not(.social-btn):hover {
+  color: #9A7414 !important;
+}
+html.light .text-gold-gradient {
+  background: linear-gradient(135deg, #B58B1E 0%, #8E680F 55%, #C99F2C 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+html.light #home .text-gold-gradient,
+html.light .hero-keep-gold {
+  background: linear-gradient(135deg, #F5DE91 0%, #D4AF37 50%, #C49A28 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+html.light #menu .text-primary,
+html.light #highlights .glass-gold .text-primary,
+html.light #reserve .text-primary,
+html.light footer .text-primary,
+html.light section.bg-charcoal .text-primary,
+html.light #order-drawer .text-primary {
+  color: #9A7414 !important;
+}
+
+/* Borders & soft backgrounds */
+html.light .border-white\/5,
+html.light .border-white\/10 {
+  border-color: rgba(28, 22, 18, 0.1) !important;
+}
+html.light .bg-white\/5 {
+  background-color: rgba(28, 22, 18, 0.04) !important;
+}
+
+/* Menu cards in light mode */
+html.light .menu-item-card {
+  background: #FFFFFF;
+  border-color: rgba(28, 22, 18, 0.09);
+  box-shadow: 0 6px 20px -12px rgba(28, 22, 18, 0.1);
+}
+html.light .menu-item-card:hover {
+  background: #FFFFFF;
+  border-color: rgba(168, 128, 22, 0.55);
+  box-shadow: 0 16px 32px -12px rgba(154, 116, 20, 0.18);
+}
+html.light .menu-item-card.is-signature {
+  background: linear-gradient(145deg, #FFFBF0 0%, #FFFFFF 100%);
+  border-color: rgba(168, 128, 22, 0.42);
+}
+html.light .menu-item-card .add-to-order {
+  background: rgba(28, 22, 18, 0.05);
+  border-color: rgba(28, 22, 18, 0.12);
+  color: #2C241D;
+}
+html.light .menu-item-card .add-to-order:hover {
+  background: #D4AF37;
+  color: #140D09;
+  border-color: #D4AF37;
+}
+html.light .menu-tab {
+  background: #FFFFFF;
+  border-color: rgba(28, 22, 18, 0.12);
+  color: #3B3128;
+}
+html.light .menu-tab.active {
+  background: linear-gradient(135deg, #E5C76B 0%, #D4AF37 100%);
+  color: #140D09;
+  border-color: #D4AF37;
+}
+html.light #menu-sig-toggle,
+html.light button[data-lightbox-src] {
+  color: #2C241D;
+}
+html.light #menu-sig-toggle.bg-primary {
+  background: #D4AF37 !important;
+  color: #140D09 !important;
+}
+
+/* Inputs in light mode */
+html.light .input-luxury {
+  background: #FFFFFF;
+  border-color: rgba(28, 22, 18, 0.16);
+  color: #1C1612;
+}
+html.light .input-luxury::placeholder {
+  color: rgba(28, 22, 18, 0.42);
+}
+html.light .input-luxury option {
+  background: #FFFFFF;
+  color: #1C1612;
+}
+
+/* Social buttons in light mode (footer / drawer) */
+html.light footer .social-btn,
+html.light #mobile-drawer .social-btn {
+  background: rgba(28, 22, 18, 0.06);
+  border-color: rgba(28, 22, 18, 0.14);
+  color: #1E1813;
+}
+html.light footer .social-btn:hover,
+html.light #mobile-drawer .social-btn:hover {
+  background: #D4AF37;
+  color: #140D09;
+}
+html.light footer .social-btn.whatsapp:hover,
+html.light #mobile-drawer .social-btn.whatsapp:hover {
+  background: #25D366;
+  color: #06210E;
+}
+
+/* Keep overlaid dark photo cards white text in light mode */
+html.light #highlights a.group h3,
+html.light #lounge h3,
+html.light #lounge span.text-primary,
+html.light #home h1,
+html.light #home p.text-gray-300,
+html.light #home span:not(.text-gold-gradient):not(.bg-primary),
+html.light #gaming .text-blue-400 {
+  color: #FFFFFF;
+}
+html.light #highlights a.group .text-primary,
+html.light #lounge span.text-primary {
+  color: #F0D47A !important;
+}
+html.light #gaming .text-blue-400 {
+  color: #2563EB !important;
+}
+html.light #mobile-drawer a {
+  color: #2C241D;
+}
+html.light #mobile-drawer a:hover {
+  background: rgba(212, 175, 55, 0.12);
+  color: #9A7414;
+}
+html.light #back-to-top {
+  background: rgba(255, 255, 255, 0.9);
+  color: #9A7414;
+  border-color: rgba(168, 128, 22, 0.45);
+}
