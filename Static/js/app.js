@@ -671,6 +671,30 @@ function initMenuExplorer() {
   renderMenu();
 }
 
+function getMenuItemImage(catId, item) {
+  if (item.image) return item.image;
+  const en = (item.en || "").toLowerCase();
+  if (catId === "coffee") {
+    if (/(latte|cappuccino|mocha|chocolate|cortado|macchiato|nutella|mix|hazelnut|french)/.test(en)) {
+      return "Static/images/amber-latte.jpg";
+    }
+    return "Static/images/espresso-signature.jpg";
+  }
+  const map = {
+    "iced-coffee": "Static/images/cold-brew.jpg",
+    "hot-drinks": "Static/images/menu-hot-drinks.jpg",
+    "cocktails": "Static/images/menu-cocktails.jpg",
+    "fresh-juices": "Static/images/menu-fresh-juices.jpg",
+    "mojito": "Static/images/cocktails-desserts.jpg",
+    "smoothies": "Static/images/menu-cocktails.jpg",
+    "milkshakes": "Static/images/menu-milkshakes.jpg",
+    "desserts": "Static/images/menu-desserts.jpg",
+    "soft-drinks": "Static/images/menu-fresh-juices.jpg",
+    "extras": "Static/images/espresso-signature.jpg"
+  };
+  return map[catId] || "Static/images/cocktails-desserts.jpg";
+}
+
 function renderMenu() {
   const container = document.getElementById("menu-grid");
   const countEl = document.getElementById("menu-result-count");
@@ -704,9 +728,10 @@ function renderMenu() {
         const key = `${cat.id}::${item.en}`;
         const primaryName = isAr ? item.ar : item.en;
         const secondaryName = isAr ? item.en : item.ar;
+        const imgSrc = getMenuItemImage(cat.id, item);
         const badgeLabel = isAr ? "مميز" : (item.noteEn && ["Best Seller", "Gamer's Choice", "Winter Favorite", "House Signature"].includes(item.noteEn) ? item.noteEn : "Signature");
-        const sigBadge = item.signature
-          ? `<span class="inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-primary/20 text-primary border border-primary/30">
+        const sigOverlay = item.signature
+          ? `<span class="menu-sig-pill absolute top-3 start-3 inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full">
                <span class="material-icons-outlined text-[12px]">star</span>
                ${badgeLabel}
              </span>`
@@ -714,38 +739,39 @@ function renderMenu() {
         const subDescEn = item.noteEn && !["Best Seller", "Gamer's Choice", "Winter Favorite", "House Signature"].includes(item.noteEn) ? item.noteEn : "";
         const subDescAr = item.noteAr || "";
         return `
-          <div class="menu-item-card ${item.signature ? "is-signature" : ""} p-4 sm:p-5 flex flex-col justify-between gap-3">
-            <div>
-              <div class="flex items-start justify-between gap-2 mb-1">
-                <div class="min-w-0">
-                  <h4 class="text-white font-semibold text-sm sm:text-base leading-snug">${primaryName}</h4>
-                  <p class="${isAr ? "font-sans" : "font-arabic"} text-primary/90 text-xs sm:text-sm leading-snug mt-0.5">${secondaryName}</p>
-                </div>
-                <div class="shrink-0 ${isAr ? "text-left" : "text-right"}">
-                  <span class="text-primary font-bold text-base sm:text-lg tabular-nums">${item.price}</span>
-                  <span class="block text-[10px] uppercase tracking-wider text-gray-400">${t("menu_currency")}</span>
-                </div>
+          <div class="menu-item-card ${item.signature ? "is-signature" : ""} flex flex-col justify-between">
+            <div class="menu-item-media">
+              <img src="${imgSrc}" alt="${primaryName}" loading="lazy" decoding="async" />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent pointer-events-none"></div>
+              ${sigOverlay}
+              <div class="menu-price-pill absolute bottom-2.5 end-2.5 px-3 py-1 rounded-full text-xs sm:text-sm font-bold tabular-nums">
+                ${item.price} <span class="text-[10px] font-medium opacity-85">${t("menu_currency")}</span>
               </div>
-              ${sigBadge ? `<div class="mt-2">${sigBadge}</div>` : ""}
-              ${subDescEn || subDescAr ? `
-                <div class="mt-2 pt-2 border-t border-white/5 text-xs text-gray-400 space-y-0.5">
-                  ${isAr ? (subDescAr ? `<p>${subDescAr}</p>` : "") : (subDescEn ? `<p>${subDescEn}</p>` : "")}
-                  ${isAr ? (subDescEn ? `<p class="opacity-80">${subDescEn}</p>` : "") : (subDescAr ? `<p class="font-arabic opacity-85" dir="rtl">${subDescAr}</p>` : "")}
-                </div>
-              ` : ""}
             </div>
-            <div class="flex items-center justify-between pt-2 border-t border-white/5">
-              <span class="text-[11px] text-gray-500 uppercase tracking-wider">${isAr ? cat.nameAr : cat.nameEn}</span>
-              <button
-                type="button"
-                data-add-key="${encodeURIComponent(key)}"
-                data-add-en="${encodeURIComponent(item.en)}"
-                data-add-ar="${encodeURIComponent(item.ar)}"
-                data-add-price="${item.price}"
-                class="add-to-order inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-white/5 border border-white/10 text-gray-200 hover:bg-primary hover:text-espresso hover:border-primary transition-all active:scale-95">
-                <span class="material-icons-outlined text-sm">add</span>
-                <span>${t("menu_add")}</span>
-              </button>
+            <div class="p-4 flex flex-col flex-1 justify-between gap-3">
+              <div>
+                <h4 class="text-white font-semibold text-sm sm:text-base leading-snug">${primaryName}</h4>
+                <p class="${isAr ? "font-sans" : "font-arabic"} text-primary/90 text-xs sm:text-sm leading-snug mt-0.5">${secondaryName}</p>
+                ${subDescEn || subDescAr ? `
+                  <div class="mt-2 pt-2 border-t border-white/5 text-xs text-gray-400 space-y-0.5">
+                    ${isAr ? (subDescAr ? `<p>${subDescAr}</p>` : "") : (subDescEn ? `<p>${subDescEn}</p>` : "")}
+                    ${isAr ? (subDescEn ? `<p class="opacity-80">${subDescEn}</p>` : "") : (subDescAr ? `<p class="font-arabic opacity-85" dir="rtl">${subDescAr}</p>` : "")}
+                  </div>
+                ` : ""}
+              </div>
+              <div class="flex items-center justify-between pt-2.5 border-t border-white/5">
+                <span class="text-[11px] text-gray-500 uppercase tracking-wider truncate">${isAr ? cat.nameAr : cat.nameEn}</span>
+                <button
+                  type="button"
+                  data-add-key="${encodeURIComponent(key)}"
+                  data-add-en="${encodeURIComponent(item.en)}"
+                  data-add-ar="${encodeURIComponent(item.ar)}"
+                  data-add-price="${item.price}"
+                  class="add-to-order shrink-0 inline-flex items-center gap-1 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/5 border border-white/10 text-gray-200 hover:bg-primary hover:text-espresso hover:border-primary transition-all active:scale-95">
+                  <span class="material-icons-outlined text-sm">add</span>
+                  <span>${t("menu_add")}</span>
+                </button>
+              </div>
             </div>
           </div>
         `;
