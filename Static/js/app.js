@@ -37,7 +37,7 @@ const I18N = {
     drawer_quick_reserve: "Quick Reserve",
     drawer_book_spot: "Book Your Spot",
 
-    hero_badge: "Miami, Alexandria • Open Daily",
+    hero_badge: "Miami, Alexandria • Open 24/7",
     hero_subtitle: "Artisanal specialty coffee, signature cocktails, indulgent desserts, and private 4K PS5 gaming arenas crafted for unforgettable nights.",
     hero_cta_menu: "Explore Full Menu",
     hero_cta_book: "Book Experience",
@@ -46,7 +46,7 @@ const I18N = {
     stat_categories: "Menu Categories",
     stat_items: "Drinks & Desserts",
     stat_gaming: "OLED PS5 Arenas",
-    stat_close: "Weekend Close",
+    stat_close: "Always Open",
 
     sig_eyebrow: "Crafted For Taste",
     sig_title_1: "Specialty",
@@ -153,8 +153,8 @@ const I18N = {
     footer_explore: "Explore",
     footer_contact: "Visit & Contact",
     footer_hours: "Hours & Socials",
-    footer_mon_thu: "Mon – Thu",
-    footer_fri_sun: "Fri – Sun",
+    footer_mon_thu: "Every Day",
+    footer_fri_sun: "Holidays & Weekends",
     footer_address: "Atlas Street, Miami, Alexandria, Egypt, 21614",
     footer_rights: "ELHOFRA CAFE & LOUNGE. ALL RIGHTS RESERVED.",
 
@@ -180,7 +180,7 @@ const I18N = {
     drawer_quick_reserve: "حجز سريع",
     drawer_book_spot: "احجز مكانك الآن",
 
-    hero_badge: "ميامي، الإسكندرية • مفتوح يومياً",
+    hero_badge: "ميامي، الإسكندرية • مفتوح 24/7",
     hero_subtitle: "قهوة مختصة، كوكتيلات وموهيتو منعشة، حلويات ساخنة، وصالات بلايستيشن 5 خاصة بدقة 4K لسهرات لا تُنسى.",
     hero_cta_menu: "تصفح المنيو الكامل",
     hero_cta_book: "احجز تجربتك",
@@ -189,7 +189,7 @@ const I18N = {
     stat_categories: "أقسام المنيو",
     stat_items: "مشروب وحلوى",
     stat_gaming: "صالات PS5 OLED",
-    stat_close: "نهاية الأسبوع",
+    stat_close: "مفتوح دائماً",
 
     sig_eyebrow: "مُحضرة بشغف",
     sig_title_1: "مشروباتنا",
@@ -296,8 +296,8 @@ const I18N = {
     footer_explore: "روابط سريعة",
     footer_contact: "الموقع والتواصل",
     footer_hours: "ساعات العمل والتواصل",
-    footer_mon_thu: "الإثنين – الخميس",
-    footer_fri_sun: "الجمعة – الأحد",
+    footer_mon_thu: "كل يوم",
+    footer_fri_sun: "العطلات ونهاية الأسبوع",
     footer_address: "شارع أطلس، ميامي، الإسكندرية، مصر، 21614",
     footer_rights: "الحفرة كافيه ولاونج. جميع الحقوق محفوظة.",
 
